@@ -148,6 +148,16 @@ Japanese IME conversion-commit Enter is also changed to Shift+Enter; check the I
 The configuration does not guess whether IME conversion is active.
 It cannot work when macOS Secure Input or another restriction prevents access to keyboard events.
 
+## Built-in "Enter starts a new line" setting
+
+Claude Desktop 6.28899.2 and later has an "Enter starts a new line" setting under Settings > Desktop app > Keyboard shortcuts.
+When it is on, ⌘Enter sends in the Code tab, and the queue-for-later action moves to ⌥⇧⌘Enter.
+The source is an Anthropic staff comment closing [anthropics/claude-code#89673](https://github.com/anthropics/claude-code/issues/89673) on 2026-11-27; as of 2026-11-30 the official documentation and release notes did not mention it.
+The setting covers only the Code tab; users report that the Chat prompt still sends on Enter (not verified).
+This configuration is therefore still needed, and the built-in setting should stay off while it is active.
+With both on, the Code tab would be remapped twice and send or newline behavior may shift (not verified).
+If the built-in setting starts covering the Chat prompt, consider retiring this configuration.
+
 ## Troubleshooting
 
 - Confirm Hammerspoon is running, then choose **Reload Config**.
